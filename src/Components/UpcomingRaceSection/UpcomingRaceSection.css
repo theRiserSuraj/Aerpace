@@ -1,0 +1,158 @@
+:root {
+  /* Colors */
+  --color-light-grey: #f1f3f3;
+  --color-grey: #b9bcbf;
+  --color-dark-grey: #737d82;
+  --color-dark-black: #121215;
+  --color-white: #fff;
+  --color-charcoal: #323237;
+  --nav-list-bg-color: #202023;
+  
+  /* Typography */
+  --font-family-base: "KMRApparatBook", "PingFang TC", "Noto Sans TC", "sans-serif";
+}
+
+.section-family.upcomingRace {
+  padding: 120px 0;
+  background-image: url(../../../public/assets//timeline/aerpace_dakar.jpg);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-color: var(--nav-list-bg-color);
+  color: var(--color-white);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  font-family: var(--font-family-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+.section-family.upcomingRace::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.container {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+/* Typography styles */
+.typography-stories-headline {
+  font-size: 3.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.typography-stories-intro {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Countdown section */
+.upcomingRace_countdown {
+  margin-top: 60px;
+}
+
+.countup.circletimer {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.time {
+  position: relative;
+  width: 177px;
+  height: 177px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.time .count {
+  font-size: 53.333px;
+  color: var(--color-white);
+  line-height: 164px;
+  z-index: 1;
+}
+
+.time .text {
+  font-size: 13.333px;
+  color: #ccc;
+  text-transform: uppercase;
+  line-height: 231px;
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+}
+
+/* Media Queries */
+@media (max-width: 992px) {
+  .section-family.upcomingRace {
+    padding: 100px 0;
+  }
+  
+  .typography-stories-headline {
+    font-size: 3rem;
+  }
+  
+  .time {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .time .count {
+    font-size: 45px;
+    line-height: 140px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-family.upcomingRace {
+    padding: 80px 0;
+  }
+  
+  .typography-stories-headline {
+    font-size: 2.5rem;
+  }
+  
+  .time {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-family.upcomingRace {
+    padding: 60px 0;
+  }
+  
+  .typography-stories-headline {
+    font-size: 2rem;
+  }
+  
+  .time {
+    width: 100px;
+    height: 100px;
+  }
+}

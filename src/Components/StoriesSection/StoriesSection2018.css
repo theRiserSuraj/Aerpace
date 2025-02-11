@@ -1,0 +1,141 @@
+:root {
+  /* Colors */
+  --color-light-grey: #f1f3f3;
+  --color-grey: #b9bcbf;
+  --color-dark-grey: #737d82;
+  --color-blue: #00d7ff;
+  --color-rich-blue: #0069d2;
+  --color-dark-blue: #24586e;
+  --color-midnight: #112f3b;
+  --color-hot-green: #e1ff32;
+  --color-green: #c0df16;
+  --color-teal: #28e1a5;
+  --color-dark-green: #00b946;
+  --color-red: #ff1923;
+  --color-dark-black: #121215;
+  --color-white: #fff;
+  --color-gray: #b9bcbf;
+  --color-charcoal: #323237;
+  --color-opacity-charcoal: rgba(50,50,55,.98);
+  --color-opacity-light-gray: hsla(0,0%,97%,.98);
+
+  /* Navigation */
+  --nav-height: 60px;
+  --nav-header-bg-color: var(--color-dark-black);
+  --nav-list-bg-color: #202023;
+  --nav-sm-list-bg-color: var(--color-dark-black);
+  --nav-link-color: var(--color-white);
+  --nav-secondary-text-color: var(--color-gray);
+  --nav-series-bg-color: #202023;
+  --nav-model-menu-bg-color: var(--color-opacity-charcoal);
+  --nav-series-icon-text-active-color: #ffffff;
+  --nav-series-icon-text-inactive-color: #4d4d52;
+  --nav-expanded-bg-color: rgba(50, 50, 55, 0.8);
+
+  /* Support Navigation */
+  --ggr-nav-support-bg-color: rgba(255,255,255,.05);
+  --ggr-nav-support-hover-bg-color: rgba(255,255,255,.1);
+  --ggr-nav-support-desc-color: #b9bcbf;
+
+  /* Layout */
+  --scroll-bar-width: 17px;
+  --viewport-height: 607px;
+  --story-container-max-width: 860px;
+
+  /* Typography */
+  --font-family-base: "KMRApparatBook", "PingFang TC", "Noto Sans TC", "sans-serif";
+  --font-family-italic: "KMRApparatBook", "PingFang TC", "Noto Sans TC", "sans-serif";
+}
+
+.section-stories {
+  font-family: var(--font-family-base);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: normal;
+  font-style: normal;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  color: var(--color-white);
+  padding: 120px 0;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+.story-items {
+  position: relative;
+  overflow: hidden;
+}
+
+.story-items-track {
+  display: flex;
+  transition: transform 0.3s ease;
+}
+
+.story-item {
+  flex: 0 0 100%;
+  width: 100%;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.story-item.active {
+  opacity: 1;
+}
+
+.image-story {
+  width: 100%;
+  height: 400px;
+  margin: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.story-item-copy {
+  padding: 20px 0;
+}
+
+.typography-story-headline {
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.typography-story-intro {
+  margin: 0;
+}
+
+.story-prev,
+.story-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: none;
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.8);
+  z-index: 2;
+}
+
+.story-prev {
+  left: 20px;
+}
+
+.story-next {
+  right: 20px;
+}
+
+.story-prev:disabled,
+.story-next:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Image classes */
+.image-story--8-6 { background-image: url('../../../public/assets/racers/img-story-8-6.jpg'); }
+.image-story--8-1 { background-image: url('../../../public/assets/racers/img-story-8-1.jpg'); }
+.image-story--8-2 { background-image: url('../../../public/assets/racers/img-story-8-2-mobile.jpg'); }
+.image-story--8-3 { background-image: url('../../../public/assets/racers/img-story-8-3-mobile.jpg'); }
+.image-story--8-4 { background-image: url('../../../public/assets/racers/img-story-8-4-mobile.jpg'); }
+.image-story--8-5 { background-image: url('../../../public/assets/racers/img-story-8-5-mobile.jpg'); }

@@ -1,0 +1,218 @@
+:root {
+  --color-light-grey: #f1f3f3;
+  --color-grey: #b9bcbf;
+  --color-dark-grey: #737d82;
+  --color-blue: #00d7ff;
+  --color-rich-blue: #0069d2;
+  --color-dark-blue: #24586e;
+  --color-midnight: #112f3b;
+  --color-hot-green: #e1ff32;
+  --color-green: #c0df16;
+  --color-teal: #28e1a5;
+  --color-dark-green: #00b946;
+  --color-red: #ff1923;
+  --color-dark-black: #121215;
+  --color-white: #fff;
+  --nav-height: 60px;
+  --nav-header-bg-color: var(--color-dark-black);
+  --nav-list-bg-color: #202023;
+  --nav-link-color: var(--color-white);
+  --nav-secondary-text-color: var(--color-gray);
+}
+
+:root {
+  --color-light-grey: #f1f3f3;
+  --color-grey: #b9bcbf;
+  --color-dark-grey: #737d82;
+  --color-blue: #00d7ff;
+  --color-rich-blue: #0069d2;
+  --color-dark-blue: #24586e;
+  --color-midnight: #112f3b;
+  --color-hot-green: #e1ff32;
+  --color-green: #c0df16;
+  --color-teal: #28e1a5;
+  --color-dark-green: #00b946;
+  --color-red: #ff1923;
+  --color-dark-black: #121215;
+  --color-white: #fff;
+  --nav-height: 60px;
+  --nav-header-bg-color: var(--color-dark-black);
+  --nav-list-bg-color: #202023;
+  --nav-link-color: var(--color-white);
+  --nav-secondary-text-color: var(--color-gray);
+}
+
+:root {
+  --font-family-base: "KMRApparatBook", "PingFang TC", "Noto Sans TC", "sans-serif";
+  --nav-height: 60px;
+  --nav-header-bg-color: var(--color-dark-black);
+  --nav-list-bg-color: #202023;
+  --nav-link-color: var(--color-white);
+  /* Other color variables remain the same */
+}
+
+.ggr-nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: var(--nav-header-bg-color);
+  font-family: var(--font-family-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ggr-nav-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+  padding: 0 40px;
+  margin: 0;
+  list-style: none;
+  background-color: transparent;
+}
+
+/* Left Section - Investors Only */
+/* Update these CSS rules */
+.nav-left-section {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-right-section {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+/* Rest of your CSS remains the same */
+
+
+.ggr-nav-item--investors {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--nav-link-color);
+}
+
+/* Right Section - Logo and Navigation */
+
+
+.nav-logo {
+  font-size: 24px;
+  color: var(--nav-link-color);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.ggr-nav-item {
+  font-size: 18px;
+  line-height: normal;
+  font-weight: 400;
+}
+
+.ggr-nav-link {
+  color: var(--nav-link-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  padding: 8px 0;
+  white-space: nowrap;
+}
+
+.ggr-nav-link:hover {
+  color: var(--color-blue);
+}
+
+/* Mobile Menu Toggle */
+.mobile-menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--nav-link-color);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 10px;
+  transition: transform 0.3s ease;
+}
+
+/* Large Desktop */
+@media (min-width: 1200px) {
+  .ggr-nav-list {
+    padding: 0 60px;
+  }
+}
+
+/* Tablet and Small Desktop */
+@media (max-width: 1024px) {
+  .ggr-nav-list {
+    padding: 0 20px;
+  }
+  
+  .nav-right-section {
+    gap: 20px;
+  }
+}
+
+/* Mobile Navigation */
+@media (max-width: 768px) {
+  .mobile-menu-toggle {
+    display: block;
+    position: fixed;
+    right: 20px;
+    top: 15px;
+    z-index: 1001;
+  }
+
+  .ggr-nav-list {
+    display: none;
+    flex-direction: column;
+    padding: 80px 20px 20px;
+    height: 100vh;
+    background-color: var(--nav-list-bg-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .ggr-nav-list.active {
+    display: flex;
+  }
+
+  .nav-left-section,
+  .nav-right-section {
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .nav-right-section {
+    margin-top: 30px;
+  }
+
+  .ggr-nav-item {
+    margin: 10px 0;
+    text-align: center;
+    width: 100%;
+  }
+
+  .nav-logo {
+    margin-bottom: 20px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .ggr-nav-list {
+    padding: 70px 15px 15px;
+  }
+
+  .nav-logo {
+    font-size: 20px;
+  }
+
+  .ggr-nav-item {
+    font-size: 16px;
+  }
+}
