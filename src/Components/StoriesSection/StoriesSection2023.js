@@ -16,8 +16,7 @@ const StoriesSection2023 = () => {
       imageClass: 'image-story--10-2',
       headline: 'Perseverance pays off',
       intro: 'Sanjay Takale showed consistent speed, impressive stamina and tenacity to conquer the minute-by-minute competition at the AXCR 2024.'
-    },
-   
+    }
   ];
 
   const handlePrev = () => {
@@ -29,11 +28,7 @@ const StoriesSection2023 = () => {
   };
 
   return (
-    <section 
-      className="section section-stories" 
-      data-component-list="Stories" 
-      id="section-0"
-    >
+    <section className="section section-stories" data-component-list="Stories" id="section-0">
       <div className="container">
         <div className="row">
           <div className="col-lg-11 col-xl-9 col-xxl-9">
@@ -47,37 +42,44 @@ const StoriesSection2023 = () => {
         </div>
       </div>
 
-      <div className="story-items">
-        <div className="container">
-          <div 
-            className="story-items-track"
-            style={{ transform: `translate(-${currentSlide * 100}%, 0px)` }}
-          >
-            {stories.map((story, index) => (
-              <div 
-                key={story.id}
-                className={`story-item ${index === currentSlide ? 'active' : ''}`}
-              >
-                <figure className={`image-story ${story.imageClass}`} />
-                <div className="story-item-copy">
-                  <h4 className="typography-story-headline">{story.headline}</h4>
-                  <p className="typography-story-intro">{story.intro}</p>
+      <div className="gallery-container">
+        <button 
+          className="nav-button left-btn"
+          onClick={handlePrev}
+          disabled={currentSlide === 0}
+        >
+          ❮
+        </button>
+
+        <div className="story-items">
+          <div className="container">
+            <div 
+              className="story-items-track"
+              style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+            >
+              {stories.map((story, index) => (
+                <div 
+                  key={story.id}
+                  className={`story-item ${index === currentSlide ? 'active' : ''}`}
+                >
+                  <figure className={`image-story ${story.imageClass}`} />
+                  <div className="story-item-copy">
+                    <h4 className="typography-story-headline">{story.headline}</h4>
+                    <p className="typography-story-intro">{story.intro}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
         <button 
-          className="story-prev" 
-          onClick={handlePrev}
-          disabled={currentSlide === 0}
-        />
-        <button 
-          className="story-next" 
+          className="nav-button right-btn"
           onClick={handleNext}
           disabled={currentSlide === stories.length - 1}
-        />
+        >
+          ❯
+        </button>
       </div>
     </section>
   );

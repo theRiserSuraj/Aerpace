@@ -44,37 +44,44 @@ const StoriesSection2025 = () => {
         </div>
       </div>
 
-      <div className="story-items">
-        <div className="container">
-          <div 
-            className="story-items-track"
-            style={{ transform: `translate(-${currentSlide * 100}%, 0px)` }}
-          >
-            {stories.map((story, index) => (
-              <div 
-                key={story.id}
-                className={`story-item ${index === currentSlide ? 'active' : ''}`}
-              >
-                <figure className={`image-story ${story.imageClass}`} />
-                <div className="story-item-copy">
-                  <h4 className="typography-story-headline">{story.headline}</h4>
-                  <p className="typography-story-intro">{story.intro}</p>
+      <div className="gallery-container">
+        <button 
+          className="nav-button left-btn"
+          onClick={handlePrev}
+          disabled={currentSlide === 0}
+        >
+          ❮
+        </button>
+
+        <div className="story-items">
+          <div className="container">
+            <div 
+              className="story-items-track"
+              style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+            >
+              {stories.map((story, index) => (
+                <div 
+                  key={story.id}
+                  className={`story-item ${index === currentSlide ? 'active' : ''}`}
+                >
+                  <figure className={`image-story ${story.imageClass}`} />
+                  <div className="story-item-copy">
+                    <h4 className="typography-story-headline">{story.headline}</h4>
+                    <p className="typography-story-intro">{story.intro}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
         <button 
-          className="story-prev" 
-          onClick={handlePrev}
-          disabled={currentSlide === 0}
-        />
-        <button 
-          className="story-next" 
+          className="nav-button right-btn"
           onClick={handleNext}
           disabled={currentSlide === stories.length - 1}
-        />
+        >
+          ❯
+        </button>
       </div>
     </section>
   );

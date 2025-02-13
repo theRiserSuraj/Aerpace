@@ -1,3 +1,20 @@
+/* Add these rules at the top of the file */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+html, body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 :root {
   --color-light-grey: #f1f3f3;
   --color-grey: #b9bcbf;
@@ -7,7 +24,8 @@
   --color-dark-blue: #24586e;
   --color-midnight: #112f3b;
   --color-hot-green: #e1ff32;
-  --color-green: #c0df16;
+  --color-green: 
+  #c0df16;
   --color-teal: #28e1a5;
   --color-dark-green: #00b946;
   --color-red: #ff1923;

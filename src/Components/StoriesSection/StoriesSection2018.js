@@ -52,11 +52,7 @@ const StoriesSection2018 = () => {
   };
 
   return (
-    <section 
-      className="section section-stories bs-docs-section" 
-      data-component-list="Stories" 
-      id="section-2"
-    >
+    <section className="section section-stories bs-docs-section" data-component-list="Stories" id="section-2">
       <div className="container">
         <div className="row">
           <div className="col-lg-11 col-xl-9 col-xxl-9">
@@ -70,41 +66,46 @@ const StoriesSection2018 = () => {
         </div>
       </div>
 
-      <div className="story-items">
-        <div className="container">
-          <div 
-            className="story-items-track"
-            style={{ transform: `translateX(-${activeIndex * 100}%)` }}
-          >
-            {stories.map((story, index) => (
-              <div 
-                key={story.id}
-                className={`story-item ${index === activeIndex ? 'active' : ''}`}
-              >
-                <figure className={`image-story ${story.imageClass}`} />
-                <div className="story-item-copy">
-                  <h4 className="typography-story-headline">
-                    {story.headline}
-                  </h4>
-                  <p className="typography-story-intro">
-                    {story.intro}
-                  </p>
+      <div className="gallery-container">
+        <button 
+          className="nav-button left-btn"
+          onClick={handlePrev}
+          disabled={activeIndex === 0}
+          aria-label="Previous slide"
+        >
+          ❮
+        </button>
+
+        <div className="story-items">
+          <div className="container">
+            <div 
+              className="story-items-track"
+              style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+            >
+              {stories.map((story, index) => (
+                <div 
+                  key={story.id}
+                  className={`story-item ${index === activeIndex ? 'active' : ''}`}
+                >
+                  <figure className={`image-story ${story.imageClass}`} />
+                  <div className="story-item-copy">
+                    <h4 className="typography-story-headline">{story.headline}</h4>
+                    <p className="typography-story-intro">{story.intro}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
         <button 
-          className="story-prev"
-          onClick={handlePrev}
-          disabled={activeIndex === 0}
-        />
-        <button 
-          className="story-next"
+          className="nav-button right-btn"
           onClick={handleNext}
           disabled={activeIndex === stories.length - 1}
-        />
+          aria-label="Next slide"
+        >
+          ❯
+        </button>
       </div>
     </section>
   );

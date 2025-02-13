@@ -1,5 +1,4 @@
 :root {
-  /* Colors */
   --color-light-grey: #f1f3f3;
   --color-grey: #b9bcbf;
   --color-dark-grey: #737d82;
@@ -18,12 +17,8 @@
   --color-charcoal: #323237;
   --color-opacity-charcoal: rgba(50,50,55,.98);
   --color-opacity-light-gray: hsla(0,0%,97%,.98);
-
-  /* Typography */
   --font-family-base: "KMRApparatBook", "PingFang TC", "Noto Sans TC", "sans-serif";
   --font-family-italic: "KMRApparatBook", "PingFang TC", "Noto Sans TC", "sans-serif";
-  
-  /* Layout */
   --nav-height: 60px;
   --scroll-bar-width: 17px;
   --viewport-height: 607px;
@@ -44,6 +39,45 @@
   user-select: none;
   -webkit-user-drag: none;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+.gallery-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: auto;
+  overflow: hidden;
+}
+
+.nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color 0.3s ease;
+}
+
+.nav-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.left-btn {
+  left: 0;
+}
+
+.right-btn {
+  right: 0;
+}
+
+.nav-button:hover:not(:disabled) {
+  background-color: rgba(0, 0, 0, 0.8);
 }
 
 .story-items {
@@ -113,43 +147,6 @@
   margin: 0;
 }
 
-.story-prev,
-.story-next {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
-  border: none;
-  cursor: pointer;
-  background-color: rgba(255, 255, 255, 0.8);
-  border-radius: 50%;
-  transition: all 0.3s ease;
-  z-index: 2;
-}
-
-.story-prev {
-  left: 20px;
-}
-
-.story-next {
-  right: 20px;
-}
-
-.story-prev:disabled,
-.story-next:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.story-prev:hover:not(:disabled),
-.story-next:hover:not(:disabled) {
-  background-color: rgba(255, 255, 255, 0.9);
-  transform: translateY(-50%) scale(1.1);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-}
-
-/* Image classes */
 .image-story--3-1 { background-image: url('../../../public/assets/racers/img-story-3-1.jpg'); }
 .image-story--3-2 { background-image: url('../../../public/assets/racers/img-story-3-2.jpg'); }
 .image-story--3-3 { background-image: url('../../../public/assets/racers/img-story-3-3.jpg'); }

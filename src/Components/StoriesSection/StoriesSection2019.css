@@ -40,6 +40,45 @@
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
 
+.gallery-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: auto;
+  overflow: hidden;
+}
+
+.nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color 0.3s ease;
+}
+
+.nav-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.left-btn {
+  left: 0;
+}
+
+.right-btn {
+  right: 0;
+}
+
+.nav-button:hover:not(:disabled) {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
 .story-items {
   position: relative;
   max-width: var(--story-container-max-width);
@@ -48,12 +87,18 @@
 
 .story-items-track {
   display: flex;
-  transition: transform 0.3s ease;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .story-item {
   flex: 0 0 100%;
   width: 100%;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.story-item.active {
+  opacity: 1;
 }
 
 .image-story {
@@ -62,42 +107,62 @@
   margin: 0;
   background-size: cover;
   background-position: center;
+  transition: transform 0.3s ease;
 }
 
-.story-prev,
-.story-next {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
-  border: none;
-  cursor: pointer;
-  background-color: rgba(255, 255, 255, 0.8);
+.story-item-copy {
+  padding: 20px 0;
+  max-width: 800px;
+  margin: 0 auto;
 }
 
-.story-prev {
-  left: 20px;
+.typography-stories-headline {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+  color: var(--color-dark-black);
 }
 
-.story-next {
-  right: 20px;
+.typography-stories-intro {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--color-dark-grey);
+  margin-bottom: 2rem;
 }
 
-.story-prev:disabled,
-.story-next:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.typography-story-headline {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: var(--color-dark-black);
 }
 
-.image-story--9-1 {
-  background-image: url('../../../public/assets/racers/img-story-9-1.jpg');
+.typography-story-intro {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--color-dark-grey);
+  margin: 0;
 }
 
-.image-story--9-2 {
-  background-image: url('../../../public/assets/racers/img-story-9-2.jpg');
-}
+.image-story--9-1 { background-image: url('../../../public/assets/racers/img-story-9-1.jpg'); }
+.image-story--9-2 { background-image: url('../../../public/assets/racers/img-story-9-2.jpg'); }
+.image-story--9-3 { background-image: url('../../../public/assets/racers/img-story-9-3.jpg'); }
 
-.image-story--9-3 {
-  background-image: url('../../../public/assets/racers/img-story-9-3.jpg');
+@media (max-width: 768px) {
+  .typography-stories-headline {
+    font-size: 2rem;
+  }
+  
+  .typography-story-headline {
+    font-size: 1.5rem;
+  }
+  
+  .image-story {
+    height: 300px;
+  }
+
+  .nav-button {
+    padding: 8px 16px;
+    font-size: 16px;
+  }
 }
