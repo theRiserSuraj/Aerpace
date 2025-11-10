@@ -1,79 +1,183 @@
+/* timeline.css */
 .timeline-wrapper {
   display: flex;
   position: relative;
   background-color: var(--nav-list-bg-color);
   font-family: var(--font-family-base);
   -webkit-font-smoothing: antialiased;
+  height: 100vh;
+  overflow: hidden;
 }
 
 .sticky-family-nav-wrapper {
   position: sticky;
-  top: 20px;
-  height: fit-content;
+  top: 0;
+  height: 100vh;
   padding: 20px;
   min-width: 200px;
   width: 20%;
-  z-index: 1;
+  z-index: 10;
+  background-color: var(--nav-list-bg-color);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .sticky-family-nav-items {
   list-style: none;
   padding: 0;
   margin: 0;
+  height: calc(100vh - 40px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-grey) transparent;
+}
+
+.sticky-family-nav-items::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sticky-family-nav-items::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sticky-family-nav-items::-webkit-scrollbar-thumb {
+  background-color: var(--color-grey);
+  border-radius: 2px;
 }
 
 .sticky-family-nav-item {
+  position: relative;
   margin-bottom: 10px;
 }
 
 .family-nav-link {
-  display: block;
+  display: flex;
+  align-items: center;
+  width: 100%;
   padding: 8px 15px;
   color: var(--color-grey);
-  text-decoration: none;
-  transition: all 0.3s ease;
+  background: none;
+  border: none;
+  text-align: left;
   font-size: 18px;
   font-weight: 400;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.timeline-indicator {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 16px;
+  background-color: transparent;
+  transition: all 0.3s ease;
+}
+
+.sticky-family-nav-item.sliding .timeline-indicator {
+  background-color: var(--color-red);
+  height: 24px;
+}
+
+.sticky-family-nav-item.sliding .year-label {
+  color: var(--color-red);
+  transform: translateX(2px);
+}
+
+.sticky-family-nav-item.active .timeline-indicator {
+  background-color: var(--color-white);
+}
+
+.sticky-family-nav-item.active .year-label {
+  color: var(--color-white);
 }
 
 .sticky-family-nav-item.active .family-nav-link {
-  color: var(--color-white);
   font-weight: 700;
-  border-left: 3px solid var(--color-blue);
   background: var(--ggr-nav-support-bg-color);
 }
 
-.family-nav-link:hover {
+.year-label {
+  margin-left: 15px;
+  transition: all 0.3s ease;
+}
+
+.family-nav-link:hover:not(.sliding) {
   color: var(--color-white);
   background-color: var(--ggr-nav-support-hover-bg-color);
 }
 
 .back-to-top {
   display: block;
+  width: 100%;
   margin-top: 20px;
   padding: 8px 15px;
   color: var(--color-grey);
-  text-decoration: none;
+  background: none;
+  border: none;
   font-size: 0.9em;
-  transition: color 0.3s ease;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
 }
 
 .back-to-top:hover {
   color: var(--color-white);
+  background-color: var(--ggr-nav-support-hover-bg-color);
 }
 
 .timeline-content {
   flex: 1;
+  height: 100vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
   padding: 20px;
   color: var(--color-white);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-grey) transparent;
 }
 
+.timeline-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.timeline-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.timeline-content::-webkit-scrollbar-thumb {
+  background-color: var(--color-grey);
+  border-radius: 3px;
+}
+
+.section-container {
+  min-height: 100vh;
+  padding: 40px 0;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design for Timeline Section */
 @media (max-width: 768px) {
   .sticky-family-nav-wrapper {
     display: none;
   }
-  
+
   .timeline-content {
     padding: 15px;
+  }
+
+  .section-container {
+    padding: 20px 0;
   }
 }
